@@ -1,5 +1,7 @@
-[gd_scene load_steps=23 format=4 uid="uid://bfvvxrb4pe1at"]
+[gd_scene load_steps=27 format=4 uid="uid://bfvvxrb4pe1at"]
 
+[ext_resource type="Script" uid="uid://g23o7fqx2re5" path="res://level.gd" id="1_kjvhd"]
+[ext_resource type="Script" uid="uid://qm5kpinoiqwq" path="res://debug_event_listener.gd" id="1_sc1dx"]
 [ext_resource type="Texture2D" uid="uid://b44lqg7cnmwty" path="res://assets/kenney_tower-defense-top-down/Tilesheet/towerDefense_tilesheet.png" id="1_uu6xs"]
 [ext_resource type="Script" uid="uid://bvfpfy40cnggs" path="res://horde_spawner.gd" id="2_r0du0"]
 [ext_resource type="Script" uid="uid://cde6nhyjags83" path="res://shaker.gd" id="2_trn2v"]
@@ -16,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dyv6q5rshyj54" path="res://ui/wave_progress.tscn" id="13_c6i3y"]
 [ext_resource type="Script" uid="uid://bis87s4c35med" path="res://ui/tower_selection_menu_version_alternativa.gd" id="15_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://ddam2am8jha44" path="res://tower/cannons/cannon.tscn" id="16_5tuhn"]
+[ext_resource type="Script" uid="uid://cptla15juo6xq" path="res://ui/tower_selector.gd" id="16_fpfj3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r0du0"]
 texture = ExtResource("1_uu6xs")
@@ -347,8 +350,18 @@ texture_margin_top = 18.3382
 texture_margin_right = 12.4028
 texture_margin_bottom = 12.0431
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4qnp"]
+bg_color = Color(0.205117, 0.205117, 0.205117, 0.784314)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
 [node name="Level" type="Node2D"]
 texture_filter = 2
+position = Vector2(6, -5)
+script = ExtResource("1_kjvhd")
+
+[node name="InputListener" type="Node" parent="."]
+script = ExtResource("1_sc1dx")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 z_index = -1
@@ -391,23 +404,11 @@ curve = SubResource("Curve2D_r0du0")
 [node name="Towers" type="Node2D" parent="."]
 
 [node name="TowerPoint" parent="." node_paths=PackedStringArray("tower_selection_menu") instance=ExtResource("6_fpfj3")]
-position = Vector2(388, 193)
+position = Vector2(718, 414)
 tower_selection_menu = NodePath("../CanvasLayer/HUD/TowerSelectionMenu2")
 
 [node name="TowerPoint2" parent="." node_paths=PackedStringArray("tower_selection_menu") instance=ExtResource("6_fpfj3")]
-position = Vector2(217, 453)
-tower_selection_menu = NodePath("../CanvasLayer/HUD/TowerSelectionMenu2")
-
-[node name="TowerPoint3" parent="." node_paths=PackedStringArray("tower_selection_menu") instance=ExtResource("6_fpfj3")]
-position = Vector2(638, 233)
-tower_selection_menu = NodePath("../CanvasLayer/HUD/TowerSelectionMenu2")
-
-[node name="TowerPoint4" parent="." node_paths=PackedStringArray("tower_selection_menu") instance=ExtResource("6_fpfj3")]
-position = Vector2(901, 308)
-tower_selection_menu = NodePath("../CanvasLayer/HUD/TowerSelectionMenu2")
-
-[node name="TowerPoint5" parent="." node_paths=PackedStringArray("tower_selection_menu") instance=ExtResource("6_fpfj3")]
-position = Vector2(693, 464)
+position = Vector2(322, 103)
 tower_selection_menu = NodePath("../CanvasLayer/HUD/TowerSelectionMenu2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -468,3 +469,32 @@ cannon_types = Dictionary[String, PackedScene]({
 "Rocket": ExtResource("7_lgr22"),
 "Simple": ExtResource("16_5tuhn")
 })
+
+[node name="TowerSelector" type="PanelContainer" parent="CanvasLayer/HUD"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -93.0
+offset_top = -31.0
+offset_right = 93.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j4qnp")
+script = ExtResource("16_fpfj3")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/TowerSelector"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/HUD/TowerSelector/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0

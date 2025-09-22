@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://daqkkf3dx3kuo"]
+
+[ext_resource type="Script" uid="uid://c6bj6xuv0b3kf" path="res://ui/tower_to_spawn.gd" id="1_46v7g"]
+[ext_resource type="Texture2D" uid="uid://bb2g6wduogpio" path="res://assets/kenney_tower-defense-top-down/PNG/Default size/towerDefense_tile268.png" id="2_l71tf"]
+
+[node name="TowerToSpawn" type="Node2D"]
+script = ExtResource("1_46v7g")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_l71tf")

@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://dej1lb62gamxq"]
+
+[ext_resource type="Script" uid="uid://4dxn1ki70uoq" path="res://input_listener.gd" id="1_6mrwh"]
+[ext_resource type="Script" uid="uid://dv7r355dmbwhy" path="res://input_listener_control.gd" id="2_p4q8i"]
+[ext_resource type="Script" uid="uid://bhis6j07qmi5p" path="res://input_listener_collision_object.gd" id="3_uf50l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2gh4u"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_devvj"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3b0ty"]
+gradient = SubResource("Gradient_devvj")
+
+[node name="InputListeners" type="Node2D"]
+
+[node name="InputListener" type="Node2D" parent="."]
+script = ExtResource("1_6mrwh")
+
+[node name="InputListener2" type="Node2D" parent="."]
+script = ExtResource("1_6mrwh")
+
+[node name="InputListenerControl" type="Panel" parent="."]
+process_mode = 3
+custom_minimum_size = Vector2(500, 500)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 388.0
+offset_top = 56.0
+offset_right = 888.0
+offset_bottom = 556.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_p4q8i")
+
+[node name="InputListenerCollisionObject" type="CharacterBody2D" parent="."]
+position = Vector2(255, 263)
+collision_layer = 2
+collision_mask = 0
+input_pickable = true
+script = ExtResource("3_uf50l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InputListenerCollisionObject"]
+shape = SubResource("RectangleShape2D_2gh4u")
+
+[node name="Sprite2D" type="Sprite2D" parent="InputListenerCollisionObject"]
+texture = SubResource("GradientTexture2D_3b0ty")
