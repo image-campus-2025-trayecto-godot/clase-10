@@ -19,3 +19,4 @@ func on_tower_sold():
 	tower.visible = false
 	tower.process_mode = Node.PROCESS_MODE_DISABLED
 	tower_spawner.visible = true
+	tower.reset_tower()

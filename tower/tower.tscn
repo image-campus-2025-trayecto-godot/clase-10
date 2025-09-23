@@ -68,12 +68,13 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4ulc0"]
-size = Vector2(80, 132)
+size = Vector2(182, 250)
 
 [node name="Tower" type="Node2D"]
 script = ExtResource("1_4ulc0")
 cannon_scene = ExtResource("2_4ulc0")
 rotation_speed = 6.0
+time_between_shoots = 0.4
 
 [node name="Base" type="Sprite2D" parent="."]
 z_index = -1
@@ -95,22 +96,42 @@ libraries = {
 }
 autoplay = "appear"
 
-[node name="SellButton" type="Button" parent="."]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -32.0
-offset_top = -82.0
-offset_right = 32.0
-offset_bottom = -51.0
-grow_horizontal = 2
-text = "Vender"
-metadata/_edit_use_anchors_ = true
-
 [node name="InputArea" type="Area2D" parent="."]
 collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InputArea"]
-position = Vector2(-1, -33)
+position = Vector2(2, -92)
 shape = SubResource("RectangleShape2D_4ulc0")
+
+[node name="TowerMenu" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+offset_left = -77.0
+offset_top = -212.0
+offset_right = 81.0
+offset_bottom = -28.0
+
+[node name="MarginContainer" type="MarginContainer" parent="TowerMenu"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TowerMenu/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SellButton" type="Button" parent="TowerMenu/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Vender"
+metadata/_edit_use_anchors_ = true
+
+[node name="ImproveFireRate" type="Button" parent="TowerMenu/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mejorar velocidad
+de disparo"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

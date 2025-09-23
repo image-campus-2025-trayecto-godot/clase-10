@@ -1,15 +1,26 @@
 class_name Tower
 extends Node2D
 
+const DEFAULT_TIME_BETWEEN_SHOTS = 0.5
+
 @onready var area_2d: Area2D = $Area2D
 @onready var cannon: Node2D
 @onready var shoot_timer: Timer = $ShootTimer
 @export var cannon_scene: PackedScene
 @onready var base: Sprite2D = $Base
 @export var rotation_speed: float = 5.0
-@export var time_between_shoots: float = 0.5
-@onready var sell_button: Button = $SellButton
+@onready var original_time_between_shots = time_between_shoots
+@export var time_between_shoots: float = DEFAULT_TIME_BETWEEN_SHOTS :
+	set(new_time_between_shoots):
+		time_between_shoots = new_time_between_shoots
+		if not is_node_ready():
+			await ready
+		shoot_timer.wait_time = time_between_shoots
+		improve_fire_rate_button.text = "Mejorar velocidad de disparo (%s)" % time_between_shoots
+@onready var sell_button: Button = %SellButton
 @onready var input_area: Area2D = $InputArea
+@onready var tower_menu: PanelContainer = %TowerMenu
+@onready var improve_fire_rate_button: Button = %ImproveFireRate
 
 signal sold
 
@@ -18,18 +29,20 @@ var can_shoot: bool = true
 
 func _ready() -> void:
 	input_area.mouse_entered.connect(func():
-		sell_button.visible = true
+		tower_menu.visible = true
 	)
 	input_area.mouse_exited.connect(func():
-		sell_button.visible = false
+		tower_menu.visible = false
 	)
-	sell_button.visible = false
+	tower_menu.visible = false
 	sell_button.pressed.connect(sell)
-	shoot_timer.wait_time = time_between_shoots
+	improve_fire_rate_button.pressed.connect(improve_fire_rate)
 	cannon = cannon_scene.instantiate()
 	base.add_child(cannon)
 	area_2d.area_entered.connect(on_area_entered)
 	area_2d.area_exited.connect(on_area_exited)
+	GameManager.tower_placed.emit(self)
+
 
 func set_cannon(cannon_scene):
 	if cannon:
@@ -73,3 +86,9 @@ func _closest_enemy() -> Node2D:
 	
 func sell():
 	sold.emit()
+
+func improve_fire_rate():
+	time_between_shoots = move_toward(time_between_shoots, 0.1, 0.1)
+
+func reset_tower():
+	time_between_shoots = original_time_between_shots

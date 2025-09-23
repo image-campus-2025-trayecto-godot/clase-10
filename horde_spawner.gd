@@ -24,4 +24,3 @@ func spawn_enemy():
 	%WaveProgress.value += 1
 	if(enemies_left_to_spawn <= 0):
 		horde_finished = true
-	

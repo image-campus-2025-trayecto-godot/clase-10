@@ -3,6 +3,7 @@ extends Node
 signal enemy_died(enemy)
 signal score_changed(new_score)
 signal tower_spawn_request_at(a_position, cannon_scene)
+signal tower_placed(tower)
 
 var score: int = 0
 
